@@ -15,7 +15,10 @@ import WorkspaceInquiryForm from './WorkspaceInquiryForm';
  * with slide-in "See Location" and "Reserve Office" actions on hover,
  * a live-map preview modal, and a reservation modal reusing WorkspaceInquiryForm.
  */
-export default function SmallOfficeLocation() {
+export default function SmallOfficeLocation({
+  headingPrefix = 'Small Offices in the Heart of',
+  description = 'Give your business a professional address with flexible small office spaces in Downtown Vancouver. Enjoy convenient access to transit, restaurants, cafés, and key business destinations.',
+}) {
   const [mapModalLocation, setMapModalLocation] = useState(null);
   const [reserveLocation, setReserveLocation] = useState(null);
 
@@ -58,14 +61,12 @@ export default function SmallOfficeLocation() {
             id="small-office-location-heading"
             className="font-instrument mt-3.5 text-4xl font-normal leading-[1.1] tracking-tight text-slate-900 sm:text-5xl"
           >
-            Small Offices in the Heart of{' '}
+            {headingPrefix}{' '}
             <span className="italic text-[#1d5ec4]">Downtown Vancouver</span>
           </h2>
 
           <p className="mt-4 text-[15.5px] leading-relaxed text-slate-600">
-            Give your business a professional address with flexible small office
-            spaces in Downtown Vancouver. Enjoy convenient access to transit,
-            restaurants, cafés, and key business destinations.
+            {description}
           </p>
         </div>
 

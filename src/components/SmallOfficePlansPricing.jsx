@@ -19,7 +19,16 @@ const SMALL_OFFICE_FEATURES = [
  * Topline "Plans and Pricing", second line "Vantage Small Office Space", H2 heading,
  * ice-blue curved-corner pricing card on the left, and curved office photo on the right.
  */
-export default function SmallOfficePlansPricing() {
+export default function SmallOfficePlansPricing({
+  subtitle = 'Vantage Small Office Space',
+  heading = 'Compact Private Offices for Professionals & Small Businesses',
+  price = '$750',
+  description = 'Find a compact and fully enclosed office in Downtown Vancouver, designed for solo professionals and small businesses. Enjoy a private working environment with access to shared business amenities and flexible office terms.',
+  features = SMALL_OFFICE_FEATURES,
+  idealFor = 'Solo professionals, Accountants and consultants, Entrepreneurs, Small business owners, Legal professionals.',
+  image = officePreviewImg,
+  imageAlt = 'Vantage Small Office Space workspace interior in Downtown Vancouver',
+}) {
   return (
     <section
       aria-labelledby="small-office-pricing-heading"
@@ -34,14 +43,14 @@ export default function SmallOfficePlansPricing() {
           </div>
 
           <p className="mt-2 text-[14px] font-semibold tracking-wide text-[#1d5ec4]">
-            Vantage Small Office Space
+            {subtitle}
           </p>
 
           <h2
             id="small-office-pricing-heading"
             className="font-instrument mt-2 text-3xl font-normal leading-[1.12] tracking-tight text-slate-900 sm:text-[42px]"
           >
-            Compact Small Offices for Professionals &amp; Small Businesses
+            {heading}
           </h2>
         </div>
 
@@ -51,14 +60,11 @@ export default function SmallOfficePlansPricing() {
           <div className="lg:col-span-6">
             <article className="rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl rounded-br-[110px] bg-[#eaf3ff] p-8 sm:p-10">
               <div className="text-[22px] font-bold text-slate-900 sm:text-[24px]">
-                Starting at <span className="text-[#1f62d1]">$750</span>/month
+                Starting at <span className="text-[#1f62d1]">{price}</span>/month
               </div>
 
               <p className="mt-3 text-[13.5px] leading-relaxed text-slate-700">
-                Find a compact and fully enclosed office in Downtown Vancouver,
-                designed for solo professionals and small businesses. Enjoy a
-                private working environment with access to shared business
-                amenities and flexible office terms.
+                {description}
               </p>
 
               {/* Features List */}
@@ -66,7 +72,7 @@ export default function SmallOfficePlansPricing() {
                 Features
               </h3>
               <ul className="mt-3 space-y-2">
-                {SMALL_OFFICE_FEATURES.map((feature) => (
+                {features.map((feature) => (
                   <li
                     key={feature}
                     className="flex items-start gap-2.5 text-[13.5px] text-slate-700"
@@ -85,8 +91,7 @@ export default function SmallOfficePlansPricing() {
                 Ideal For
               </h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-slate-700">
-                Solo professionals, Accountants and consultants, Entrepreneurs,
-                Small business owners, Legal professionals.
+                {idealFor}
               </p>
 
               {/* Book a Tour CTA */}
@@ -106,8 +111,8 @@ export default function SmallOfficePlansPricing() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl rounded-br-[96px] shadow-sm">
               <img
-                src={officePreviewImg}
-                alt="Vantage Small Office Space workspace interior in Downtown Vancouver"
+                src={image}
+                alt={imageAlt}
                 className="h-[280px] w-full object-cover sm:h-[340px]"
               />
             </div>

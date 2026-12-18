@@ -6,7 +6,16 @@ import smallOfficeRoomImg from '../assets/abigail-j-skaar-HETxHGASLMc-unsplash.j
  * matching the reference layout: left curved-bottom-right office photo
  * and right-side eyebrow, Instrument Serif heading, and two-paragraph copy.
  */
-export default function SmallOfficeIntro() {
+export default function SmallOfficeIntro({
+  eyebrow = 'Flexible Small Office Solutions',
+  heading = 'Professional Office Space Without the Complexity of Traditional Leasing',
+  paragraphs = [
+    'Traditional office leasing can be expensive and restrictive for smaller businesses. Our small office solutions provide businesses with a professional and fully functional workspace while maintaining the flexibility modern professionals need.',
+    'Whether you are launching a startup, working independently, or growing a small business, our compact office spaces are designed around productivity, convenience, and professionalism.',
+  ],
+  image = smallOfficeRoomImg,
+  imageAlt = 'Compact private small office with desk and natural window lighting at Vantage Business Centre',
+}) {
   return (
     <section
       aria-labelledby="small-office-intro-heading"
@@ -18,8 +27,8 @@ export default function SmallOfficeIntro() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl rounded-br-[110px] shadow-sm sm:rounded-br-[125px]">
               <img
-                src={smallOfficeRoomImg}
-                alt="Compact private small office with desk and natural window lighting at Vantage Business Centre"
+                src={image}
+                alt={imageAlt}
                 className="h-[290px] w-full object-cover sm:h-[360px]"
               />
             </div>
@@ -29,29 +38,20 @@ export default function SmallOfficeIntro() {
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-slate-700">
               <span className="h-[2px] w-4 bg-[#1d5ec4]" aria-hidden="true" />
-              <span>Flexible Small Office Solutions</span>
+              <span>{eyebrow}</span>
             </div>
 
             <h2
               id="small-office-intro-heading"
               className="font-instrument mt-3 text-3xl font-normal leading-[1.12] tracking-tight text-slate-900 sm:text-[42px]"
             >
-              Professional Office Space Without the Complexity of Traditional
-              Leasing
+              {heading}
             </h2>
 
             <div className="mt-5 space-y-4 text-[14.5px] leading-relaxed text-slate-600 sm:text-[15px]">
-              <p>
-                Traditional office leasing can be expensive and restrictive for
-                smaller businesses. Our small office solutions provide
-                businesses with a professional and fully functional workspace
-                while maintaining the flexibility modern professionals need.
-              </p>
-              <p>
-                Whether you are launching a startup, working independently, or
-                growing a small business, our compact office spaces are
-                designed around productivity, convenience, and professionalism.
-              </p>
+              {paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
             </div>
           </div>
         </div>

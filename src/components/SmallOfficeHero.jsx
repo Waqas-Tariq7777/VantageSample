@@ -9,7 +9,14 @@ import smallOfficePhoto from '../assets/abigail-j-skaar-HETxHGASLMc-unsplash.jpg
  * and a right-side office photograph that emerges seamlessly through a soft
  * blurred gradient transition into sharp architectural detail.
  */
-export default function SmallOfficeHero() {
+export default function SmallOfficeHero({
+  eyebrow = 'SMALL & PROFESSIONAL OFFICES',
+  headingPrefix = 'Small Office Space for Rent in',
+  headingHighlight = 'Downtown Vancouver',
+  description = 'Find professional small office space in Downtown Vancouver at Vantage Business Centre. Ideal for entrepreneurs, startups, consultants, and small businesses seeking a private, flexible workspace in a central location.',
+  image = smallOfficePhoto,
+  imageAlt = 'Modern private small office with natural lighting and glass partitions at Vantage Business Centre in Downtown Vancouver',
+}) {
   return (
     <section
       aria-labelledby="small-office-hero-heading"
@@ -22,7 +29,7 @@ export default function SmallOfficeHero() {
       >
         {/* Sharp Base Photograph fading in smoothly from left to right */}
         <img
-          src={smallOfficePhoto}
+          src={image}
           alt=""
           className="h-full w-full object-cover object-center"
           style={{
@@ -35,7 +42,7 @@ export default function SmallOfficeHero() {
 
         {/* Subtle Narrow Blur Band along Left Edge */}
         <img
-          src={smallOfficePhoto}
+          src={image}
           alt=""
           className="absolute inset-0 h-full w-full scale-[1.01] object-cover object-center blur-[2px]"
           style={{
@@ -55,7 +62,7 @@ export default function SmallOfficeHero() {
         <div className="animate-editorial-up max-w-xl md:max-w-[52%] lg:max-w-[48%]">
           {/* Eyebrow */}
           <p className="text-[11.5px] font-semibold uppercase tracking-[0.22em] text-[#1d5ec4] sm:text-[12px]">
-            SMALL &amp; PROFESSIONAL OFFICES
+            {eyebrow}
           </p>
 
           {/* Main Heading */}
@@ -63,16 +70,13 @@ export default function SmallOfficeHero() {
             id="small-office-hero-heading"
             className="font-instrument mt-3.5 text-4xl font-normal leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[54px]"
           >
-            Small Office Space for Rent in{' '}
-            <span className="italic text-[#1d5ec4]">Downtown Vancouver</span>
+            {headingPrefix}{' '}
+            <span className="italic text-[#1d5ec4]">{headingHighlight}</span>
           </h1>
 
           {/* Supporting Description */}
           <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-slate-600 sm:text-[16px]">
-            Find professional small office space in Downtown Vancouver at
-            Vantage Business Centre. Ideal for entrepreneurs, startups,
-            consultants, and small businesses seeking a private, flexible
-            workspace in a central location.
+            {description}
           </p>
 
           {/* Prominent CTA Button */}
@@ -91,8 +95,8 @@ export default function SmallOfficeHero() {
         <div className="relative mt-10 md:hidden">
           <div className="relative overflow-hidden">
             <img
-              src={smallOfficePhoto}
-              alt="Modern private small office with natural lighting and glass partitions at Vantage Business Centre in Downtown Vancouver"
+              src={image}
+              alt={imageAlt}
               className="h-64 w-full object-cover sm:h-80"
             />
             <div
