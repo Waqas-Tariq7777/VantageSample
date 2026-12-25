@@ -19,7 +19,15 @@ const INCLUDED_SERVICES = [
  * "Know Exactly What Your Office Space Includes" heading, 8 checkmark services,
  * and a right-side curved office photo overlapping a vertical white accent strip.
  */
-export default function OfficeCostBreakdown() {
+export default function OfficeCostBreakdown({
+  eyebrow = 'Small Office Amenities',
+  headingPrefix = 'Know Exactly What Your',
+  headingHighlight = 'Office Space Includes',
+  description = 'Vantage Business Centre provides a fully equipped workspace environment designed around productivity, convenience, and business growth.',
+  services = INCLUDED_SERVICES,
+  image = workspaceOfficeImg,
+  imageAlt = 'Fully equipped private office space at Vantage Business Centre in Downtown Vancouver',
+}) {
   return (
     <section
       aria-labelledby="office-cost-breakdown-heading"
@@ -49,48 +57,48 @@ export default function OfficeCostBreakdown() {
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-blue-100">
               <span className="h-[2px] w-4 bg-white/85" aria-hidden="true" />
-              <span>Small Office Amenities</span>
+              <span>{eyebrow}</span>
             </div>
 
             <h2
               id="office-cost-breakdown-heading"
               className="font-instrument mt-3 text-3xl font-normal leading-[1.12] tracking-tight text-white sm:text-[42px]"
             >
-              Know Exactly What Your Office Space Includes
+              {headingPrefix}{' '}
+              <span className="italic text-blue-100">{headingHighlight}</span>
             </h2>
 
-            <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-blue-50/90">
-              Vantage Business Centre provides a fully equipped workspace
-              environment designed around productivity, convenience, and
-              business growth.
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-blue-50/90">
+              {description}
             </p>
 
-            <h3 className="mt-6 text-[16px] font-bold text-white">
-              Services Include
-            </h3>
+            <div className="mt-7">
+              <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-blue-100">
+                Services Include
+              </h3>
 
-            <ul className="mt-3.5 space-y-2.5">
-              {INCLUDED_SERVICES.map((service) => (
-                <li
-                  key={service}
-                  className="flex items-center gap-2.5 text-[13.5px] text-blue-50/95"
-                >
-                  <FiCheck
-                    className="h-4 w-4 shrink-0 text-white"
-                    aria-hidden="true"
-                  />
-                  <span>{service}</span>
-                </li>
-              ))}
-            </ul>
+              <ul className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {services.map((service) => (
+                  <li
+                    key={service}
+                    className="flex items-center gap-2.5 rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-[13px] font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/15"
+                  >
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
+                      <FiCheck className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    <span>{service}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Right Column: Curved Office Photograph overlapping white strip */}
           <div className="lg:col-span-6">
             <div className="mx-auto max-w-lg overflow-hidden rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl rounded-br-[96px] shadow-[0_20px_50px_rgba(15,23,42,0.28)] lg:ml-auto">
               <img
-                src={workspaceOfficeImg}
-                alt="Fully equipped private office space at Vantage Business Centre in Downtown Vancouver"
+                src={image}
+                alt={imageAlt}
                 className="h-[280px] w-full object-cover sm:h-[340px]"
               />
             </div>

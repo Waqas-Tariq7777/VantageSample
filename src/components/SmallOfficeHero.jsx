@@ -20,7 +20,7 @@ export default function SmallOfficeHero({
   return (
     <section
       aria-labelledby="small-office-hero-heading"
-      className="relative flex min-h-[460px] items-center overflow-hidden bg-[#f7f5f0] lg:min-h-[520px]"
+      className="relative flex min-h-[calc(100vh-98px)] items-center overflow-hidden bg-[#f7f5f0]"
     >
       {/* Right-Side Architectural Image with Soft Blur & Gradient Emergence (Tablet/Desktop) */}
       <div

@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { FiCheck, FiCheckCircle, FiRotateCcw, FiX } from 'react-icons/fi';
-import { FINDER_STEPS } from '../data/officeFinder';
+import { Link } from 'react-router-dom';
+import {
+  FiArrowRight,
+  FiCheck,
+  FiChevronRight,
+  FiInfo,
+  FiRotateCcw,
+  FiX,
+} from 'react-icons/fi';
+import { FINDER_STEPS, getRecommendedWorkspaces } from '../data/officeFinder';
 
 const INITIAL_ANSWERS = {
   workspaceType: '',
@@ -10,9 +18,10 @@ const INITIAL_ANSWERS = {
 };
 
 /**
- * Single-view "Find the Right Workspace" modal launched from the Navbar.
- * Displays Steps 1–4 simultaneously inside one dialog box with validation,
- * a single Submit button, and an inline confirmation state.
+ * Single-view "Find the Right Workspace" modal launched from the Navbar and
+ * What We Offer section. Displays Steps 1–4 simultaneously inside one dialog box,
+ * and upon submission shows all matching workspace recommendation cards with
+ * Explore and Book Now buttons directly inside the same dialog.
  */
 export default function FindOfficeModal({ isOpen, onClose }) {
   const [answers, setAnswers] = useState(INITIAL_ANSWERS);
@@ -79,6 +88,10 @@ export default function FindOfficeModal({ isOpen, onClose }) {
     setIsSubmitted(false);
   };
 
+  const { matches, isFallback } = isSubmitted
+    ? getRecommendedWorkspaces(answers)
+    : { matches: [], isFallback: false };
+
   return (
     <div
       role="dialog"
@@ -103,12 +116,22 @@ export default function FindOfficeModal({ isOpen, onClose }) {
                 id="find-office-modal-title"
                 className="font-instrument text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl"
               >
-                Find the Right Workspace for{' '}
-                <span className="italic text-[#1d5ec4]">Your Business</span>
+                {isSubmitted ? (
+                  <>
+                    Matching Workspaces for{' '}
+                    <span className="italic text-[#1d5ec4]">Your Business</span>
+                  </>
+                ) : (
+                  <>
+                    Find the Right Workspace for{' '}
+                    <span className="italic text-[#1d5ec4]">Your Business</span>
+                  </>
+                )}
               </h2>
               <p className="mt-1 text-[13px] text-slate-600 sm:text-[14px]">
-                Complete the four steps below to share your workspace
-                requirements with the Vantage Business Centre team.
+                {isSubmitted
+                  ? 'Explore the Vantage Business Centre spaces tailored to your requirements.'
+                  : 'Complete the four steps below to view matching workspace options immediately.'}
               </p>
             </div>
 
@@ -123,7 +146,7 @@ export default function FindOfficeModal({ isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Form Body or Success Message */}
+        {/* Form View (Steps 1–4 Together) */}
         {!isSubmitted ? (
           <form
             onSubmit={handleSubmit}
@@ -230,44 +253,147 @@ export default function FindOfficeModal({ isOpen, onClose }) {
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center rounded-lg bg-[#1f62d1] px-7 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[#184fa9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f62d1] focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1f62d1] px-7 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[#184fa9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f62d1] focus-visible:ring-offset-2"
               >
-                Submit
+                <span>Submit</span>
+                <FiChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </form>
         ) : (
-          <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center sm:px-10">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-              <FiCheckCircle className="h-7 w-7" aria-hidden="true" />
-            </div>
+          /* Matching Workspace Results Inside the Same Dialog Box */
+          <div className="flex flex-1 flex-col overflow-hidden">
+            <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8">
+              <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+                <p className="text-[13.5px] font-medium text-slate-600">
+                  Showing{' '}
+                  <span className="font-bold text-slate-900">
+                    {matches.length}
+                  </span>{' '}
+                  recommended workspace{matches.length === 1 ? '' : 's'} at
+                  Vantage Business Centre
+                </p>
 
-            <h3 className="font-instrument mt-5 text-3xl font-normal text-slate-900">
-              Thank You for Your Interest!
-            </h3>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#1d5ec4]"
+                >
+                  <FiRotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Edit Preferences</span>
+                </button>
+              </div>
 
-            <p className="mt-3 max-w-lg text-[14.5px] leading-relaxed text-slate-600">
-              Your office requirements have been submitted successfully. Our
-              team will review your preferences and contact you shortly to help
-              you find the right workspace.
-            </p>
+              {isFallback && (
+                <div className="mt-4 flex flex-col items-start justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-[13px] text-amber-900 sm:flex-row sm:items-center">
+                  <div className="flex items-start gap-2.5">
+                    <FiInfo
+                      className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      No single plan matched every filter exactly. Here are the
+                      closest suitable Vantage options, or contact our team for
+                      a custom setup.
+                    </span>
+                  </div>
+                  <Link
+                    to="/contact"
+                    onClick={onClose}
+                    className="shrink-0 font-semibold text-[#1d5ec4] underline hover:text-[#184fa9]"
+                  >
+                    Contact Vantage
+                  </Link>
+                </div>
+              )}
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={handleReset}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-[13.5px] font-semibold text-slate-700 transition-colors hover:bg-slate-50"
-              >
-                <FiRotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Submit Another Request</span>
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex items-center rounded-lg bg-[#1f62d1] px-6 py-2.5 text-[13.5px] font-semibold text-white shadow-xs transition-colors hover:bg-[#184fa9]"
-              >
-                Close
-              </button>
+              <div className="mt-5 space-y-4">
+                {matches.map((service, idx) => (
+                  <article
+                    key={service.id}
+                    className={`overflow-hidden rounded-xl border transition-all duration-200 hover:shadow-md ${
+                      idx === 0
+                        ? 'border-[#1f62d1] bg-[#f8fbff] shadow-sm'
+                        : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    <div className="grid grid-cols-1 md:grid-cols-12">
+                      {/* Workspace Photo */}
+                      <div className="relative h-44 md:col-span-4 md:h-auto">
+                        <img
+                          src={service.image}
+                          alt={service.imageAlt}
+                          className="h-full w-full object-cover"
+                        />
+                        {idx === 0 && (
+                          <span className="absolute left-3 top-3 rounded-full bg-[#1f62d1] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white shadow-xs">
+                            Best Match
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Workspace Details, Features & CTAs */}
+                      <div className="flex flex-col justify-between p-5 md:col-span-8">
+                        <div>
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h3 className="text-[18px] font-bold text-slate-900">
+                              {service.name}
+                            </h3>
+                            <span className="text-[14px] font-bold text-[#1d5ec4]">
+                              {service.priceText || 'Contact for Pricing'}
+                            </span>
+                          </div>
+
+                          <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600">
+                            {service.description}
+                          </p>
+
+                          <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                            {service.benefits.map((benefit) => (
+                              <li
+                                key={benefit}
+                                className="flex items-start gap-2 text-[12.5px] text-slate-700"
+                              >
+                                <FiCheck
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1f62d1]"
+                                  aria-hidden="true"
+                                />
+                                <span>{benefit}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-200/70 pt-4">
+                          <Link
+                            to={service.to}
+                            onClick={onClose}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#1f62d1]/40 bg-white px-4 py-2 text-[13px] font-semibold text-[#1d5ec4] transition-colors hover:bg-[#eaf3ff]"
+                          >
+                            <span>Explore</span>
+                            <FiArrowRight
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                          </Link>
+
+                          <Link
+                            to="/book-a-tour"
+                            onClick={onClose}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1f62d1] px-5 py-2 text-[13px] font-semibold text-white shadow-xs transition-colors hover:bg-[#184fa9]"
+                          >
+                            <span>Book Now</span>
+                            <FiChevronRight
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         )}

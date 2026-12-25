@@ -6,9 +6,10 @@ import Hero from './components/Hero';
 import SmallOfficeHero from './components/SmallOfficeHero';
 import SmallOfficeIntro from './components/SmallOfficeIntro';
 import SmallOfficePlansPricing from './components/SmallOfficePlansPricing';
-import PrivateOfficePlansPricing from './components/PrivateOfficePlansPricing';
+import StudioOfficeTiers from './components/StudioOfficeTiers';
 import OfficeCostBreakdown from './components/OfficeCostBreakdown';
 import TeamSizePricing from './components/TeamSizePricing';
+import ExploreMoreWorkspaces from './components/ExploreMoreWorkspaces';
 import WhySmallOffices from './components/WhySmallOffices';
 import SmallOfficeLocation from './components/SmallOfficeLocation';
 import ConnectFocusGrow from './components/ConnectFocusGrow';
@@ -23,8 +24,6 @@ import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import WorkspaceCtaBanner from './components/WorkspaceCtaBanner';
 import Footer from './components/Footer';
-import privateOfficePhoto from './assets/alesia-kazantceva-VWcPlbHglYc-unsplash.jpg';
-import privateOfficeRoomPhoto from './assets/unknown-wong-bXmfBgobSMI-unsplash.jpg';
 
 function HomePage({ onOpenFindOffice }) {
   return (
@@ -79,8 +78,10 @@ function SmallOfficePage() {
       <ConnectFocusGrow />
       <SmallOfficeIntro />
       <SmallOfficePlansPricing />
+      <StudioOfficeTiers />
       <OfficeCostBreakdown />
       <TeamSizePricing />
+      <ExploreMoreWorkspaces />
       <WhySmallOffices />
       <SmallOfficeLocation />
       <MoveInGrowthPlan />
@@ -91,10 +92,10 @@ function SmallOfficePage() {
   );
 }
 
-function PrivateOfficePage() {
+function OfficePricingPage() {
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Private Office Space for Rent in Vancouver | Vantage BC';
+    document.title = 'Office Space Pricing in Downtown Vancouver | Vantage BC';
 
     let metaDesc = document.querySelector('meta[name="description"]');
     const hadMeta = Boolean(metaDesc);
@@ -107,7 +108,7 @@ function PrivateOfficePage() {
     }
     metaDesc.setAttribute(
       'content',
-      'Explore private office space for rent in Downtown Vancouver. Flexible monthly private offices at Vantage Business Centre starting at $550/month.'
+      'Compare transparent monthly office space and studio office pricing at Vantage Business Centre in Downtown Vancouver.'
     );
 
     return () => {
@@ -121,52 +122,11 @@ function PrivateOfficePage() {
   }, []);
 
   return (
-    <main className="bg-[#f7f5f0]">
-      <SmallOfficeHero
-        eyebrow="PRIVATE OFFICE SOLUTIONS"
-        headingPrefix="Private Office Space for Rent in"
-        headingHighlight="Downtown Vancouver"
-        description="Enjoy a private and professional office in Downtown Vancouver with flexible monthly options. Vantage provides a focused working environment for professionals and businesses that need privacy without the complexity of traditional office leasing."
-        image={privateOfficePhoto}
-        imageAlt="Modern private office space with natural light at Vantage Business Centre in Downtown Vancouver"
-      />
-      <ConnectFocusGrow />
-      <SmallOfficeIntro
-        eyebrow="MODERN OFFICE SOLUTIONS"
-        heading="Flexible Private Offices Designed for Business Growth"
-        paragraphs={[
-          'Traditional office leasing can be expensive, restrictive, and difficult to scale. At Vantage Business Centre, we provide flexible private office solutions that help businesses operate professionally without long-term commitments or unnecessary overhead costs.',
-          'Whether you need a compact office for focused work or a larger office for your growing team, our private office solutions are designed around flexibility, professionalism, and productivity.',
-        ]}
-        image={privateOfficeRoomPhoto}
-        imageAlt="Private office suite interior at Vantage Business Centre"
-      />
-      <PrivateOfficePlansPricing />
-      <OfficeCostBreakdown />
+    <main className="bg-[#f8faff]">
+      <SmallOfficePlansPricing />
+      <StudioOfficeTiers />
       <TeamSizePricing />
-      <WhySmallOffices
-        eyebrow="Why Private Offices"
-        heading="A Quiet, Professional Office Built Around Your Business"
-        description="Our private offices combine the confidentiality and credibility of a dedicated office suite with the convenience and flexibility modern businesses expect in Downtown Vancouver."
-        points={[
-          'Dedicated private office environment',
-          'Flexible monthly membership terms',
-          'High-speed internet & business amenities',
-          'Access to bookable meeting rooms',
-          'Prestigious 515 West Pender St address',
-          'Near Waterfront Station & transit',
-          'Professional reception & mail handling',
-          'Room to scale into larger team suites',
-        ]}
-        image={privateOfficeRoomPhoto}
-        imageAlt="Private office workstation at Vantage Business Centre in Downtown Vancouver"
-      />
-      <SmallOfficeLocation
-        headingPrefix="Private Offices in the Heart of"
-        description="Give your business a private office with a prestigious Downtown Vancouver address. Enjoy convenient access to transit, restaurants, cafés, and key business destinations."
-      />
-      <MoveInGrowthPlan />
-      <Testimonials />
+      <OfficeCostBreakdown />
       <FAQ />
       <WorkspaceCtaBanner />
     </main>
@@ -185,8 +145,8 @@ export default function App() {
           element={<SmallOfficePage />}
         />
         <Route
-          path="/office-spaces/private-offices"
-          element={<PrivateOfficePage />}
+          path="/office-spaces/pricing"
+          element={<OfficePricingPage />}
         />
         <Route
           path="*"
