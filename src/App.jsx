@@ -3,9 +3,18 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import FindOfficeModal from './components/FindOfficeModal';
 import Hero from './components/Hero';
+import PricingHero from './components/PricingHero';
 import SmallOfficeHero from './components/SmallOfficeHero';
 import SmallOfficeIntro from './components/SmallOfficeIntro';
 import SmallOfficePlansPricing from './components/SmallOfficePlansPricing';
+import PricesAtAGlance from './components/PricesAtAGlance';
+import FindYourPlan from './components/FindYourPlan';
+import DetailedPricingPackages from './components/DetailedPricingPackages';
+import IncludedWithEveryPlan from './components/IncludedWithEveryPlan';
+import ComparePlansMatrix from './components/ComparePlansMatrix';
+import WhyFlexiblePricing from './components/WhyFlexiblePricing';
+import GrowWithVantage from './components/GrowWithVantage';
+import PricingRequestSection from './components/PricingRequestSection';
 import StudioOfficeTiers from './components/StudioOfficeTiers';
 import OfficeCostBreakdown from './components/OfficeCostBreakdown';
 import TeamSizePricing from './components/TeamSizePricing';
@@ -24,6 +33,7 @@ import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import WorkspaceCtaBanner from './components/WorkspaceCtaBanner';
 import Footer from './components/Footer';
+import pricingIntroImg from './assets/alesia-kazantceva-VWcPlbHglYc-unsplash.jpg';
 
 function HomePage({ onOpenFindOffice }) {
   return (
@@ -123,12 +133,62 @@ function OfficePricingPage() {
 
   return (
     <main className="bg-[#f8faff]">
-      <SmallOfficePlansPricing />
-      <StudioOfficeTiers />
-      <TeamSizePricing />
-      <OfficeCostBreakdown />
-      <FAQ />
-      <WorkspaceCtaBanner />
+      <PricingHero />
+      <ConnectFocusGrow overlapClass="-mt-6 sm:-mt-8" />
+      <SmallOfficeIntro
+        eyebrow="SIMPLE & FLEXIBLE PRICING"
+        heading="Office Space & Coworking Solutions for Every Business Stage"
+        paragraphs={[
+          'At Vantage Business Centre, we provide flexible office spaces and coworking solutions designed to support businesses of all sizes without the limitations of traditional office leasing.',
+          'Whether you need a professional business address, flexible coworking access, a dedicated coworking desk, or a fully private office for your team, our pricing plans are built around flexibility, scalability, and affordability.',
+        ]}
+        image={pricingIntroImg}
+        imageAlt="Flexible office spaces and coworking environment at Vantage Business Centre"
+      />
+      <PricesAtAGlance />
+      <FindYourPlan />
+      <DetailedPricingPackages />
+      <IncludedWithEveryPlan />
+      <ComparePlansMatrix />
+      <WhyFlexiblePricing />
+      <GrowWithVantage />
+      <Testimonials />
+      <FAQ
+        heading={
+          <>
+            Common Questions About Office Space{' '}
+            <span className="italic text-[#1d5ec4]">Pricing</span>
+          </>
+        }
+        items={[
+          {
+            question: 'Are memberships flexible?',
+            answer:
+              'Yes, all workspace solutions are designed with flexible monthly options.',
+          },
+          {
+            question: 'Is high-speed internet included?',
+            answer:
+              'Yes, high-speed internet is included with our coworking, dedicated desk, and private office plans.',
+          },
+          {
+            question: 'Can I upgrade my workspace later?',
+            answer:
+              'Yes, you can switch or upgrade your plan as your business grows without long-term lease commitments.',
+          },
+          {
+            question: 'Are utilities and amenities included?',
+            answer:
+              'Yes, utilities, shared kitchen and lounge access, and front desk support are included in your monthly plan.',
+          },
+          {
+            question: 'Is the office located in Downtown Vancouver?',
+            answer:
+              'Yes, Vantage Business Centre is located on West Pender Street in Downtown Vancouver, steps from Waterfront Station.',
+          },
+        ]}
+      />
+      <PricingRequestSection />
     </main>
   );
 }

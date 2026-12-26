@@ -355,11 +355,13 @@ const BRAND_LOGOS = [
  * the bottom edge of the full-screen Hero section with a smooth horizontal
  * carousel of colorful original brand logos.
  */
-export default function ConnectFocusGrow() {
+export default function ConnectFocusGrow({
+  overlapClass = '-mt-16 sm:-mt-20',
+}) {
   return (
     <section
       aria-labelledby="connect-focus-grow-heading"
-      className="relative z-20 -mt-16 pb-14 sm:-mt-20 sm:pb-16"
+      className={`relative z-20 ${overlapClass} pb-14 sm:pb-16`}
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="rounded-xl border border-slate-100 bg-white px-6 py-8 shadow-[0_18px_45px_rgba(15,23,42,0.10)] sm:px-10 sm:py-10">

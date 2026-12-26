@@ -34,7 +34,15 @@ const FAQ_ITEMS = [
  * Centered header with blue dash eyebrow, sharp bordered accordion container,
  * blue active question + minus icon, and plus icon on collapsed rows.
  */
-export default function FAQ() {
+export default function FAQ({
+  heading = (
+    <>
+      Common Questions About Our Workspace{' '}
+      <span className="italic text-[#1d5ec4]">Solutions</span>
+    </>
+  ),
+  items = FAQ_ITEMS,
+}) {
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggleItem = (index) => {
@@ -58,14 +66,13 @@ export default function FAQ() {
             id="faq-heading"
             className="font-instrument mt-3 text-4xl font-normal leading-[1.15] tracking-tight text-slate-900 sm:text-5xl"
           >
-            Common Questions About Our Workspace{' '}
-            <span className="italic text-[#1d5ec4]">Solutions</span>
+            {heading}
           </h2>
         </div>
 
         {/* Bordered Accordion List */}
         <div className="mt-10 divide-y divide-slate-200 border border-slate-200 bg-white">
-          {FAQ_ITEMS.map((item, index) => {
+          {items.map((item, index) => {
             const isOpen = openIndex === index;
             return (
               <div key={item.question}>
