@@ -222,15 +222,21 @@ export default function Navbar({ onOpenFindOffice }) {
                             isMega ? 'grid-cols-2' : 'grid-cols-1'
                           }`}
                         >
-                          {item.items.map((subItem) => {
+                          {item.items.map((subItem, subIndex) => {
                             const SubIcon = subItem.icon;
                             const isSubActive = pathname === subItem.to;
+                            const isOddLastMegaItem =
+                              isMega &&
+                              item.items.length % 2 === 1 &&
+                              subIndex === item.items.length - 1;
                             return (
                               <Link
                                 key={subItem.to}
                                 to={subItem.to}
                                 onClick={closeAllMenus}
                                 className={`group flex items-start gap-3 rounded-lg p-2.5 transition-colors ${
+                                  isOddLastMegaItem ? 'col-span-2' : ''
+                                } ${
                                   isSubActive
                                     ? 'bg-[#eff6ff]'
                                     : 'hover:bg-slate-50'

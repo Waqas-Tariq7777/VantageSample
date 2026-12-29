@@ -7,9 +7,10 @@ import {
   FiGrid,
   FiLayout,
   FiMail,
-  FiMapPin,
   FiMonitor,
   FiShield,
+  FiShare2,
+  FiTarget,
   FiTrendingUp,
   FiUserCheck,
   FiUsers,
@@ -124,24 +125,6 @@ export const NAV_ITEMS = [
     layout: 'mega-2',
     items: [
       {
-        title: 'Virtual Office',
-        description: 'Virtual office services in Vancouver.',
-        to: '/business-services/virtual-office',
-        icon: FiCpu,
-      },
-      {
-        title: 'Business Address',
-        description: 'Professional business address in Vancouver.',
-        to: '/business-services/business-address',
-        icon: FiMapPin,
-      },
-      {
-        title: 'Meeting Rooms',
-        description: 'Meeting room rentals in Downtown Vancouver.',
-        to: '/business-services/meeting-rooms',
-        icon: FiVideo,
-      },
-      {
         title: 'Website Development',
         description: 'Website development services in Vancouver.',
         to: '/business-services/website-development',
@@ -153,29 +136,49 @@ export const NAV_ITEMS = [
         to: '/business-services/digital-marketing',
         icon: FiTrendingUp,
       },
+      {
+        title: 'Business Development Solutions',
+        description: 'Smart solutions to help your business grow and succeed.',
+        to: '/business-services/business-development',
+        icon: FiBriefcase,
+      },
+      {
+        title: 'Business Growth Strategy',
+        description:
+          'Strategic solutions to drive growth and long-term business success.',
+        to: '/business-services/growth-strategy',
+        icon: FiTarget,
+      },
+      {
+        title: 'Professional Services Network',
+        description:
+          'Connect with trusted professionals and services to support your business.',
+        to: '/insights/community',
+        icon: FiShare2,
+      },
     ],
   },
   {
-    id: 'resources',
-    label: 'Resources',
+    id: 'insights',
+    label: 'Insights',
     layout: 'single',
     items: [
       {
         title: 'Knowledge Hub',
-        description: 'Office space and coworking resources.',
-        to: '/resources/knowledge-hub',
+        description: 'Office space and coworking guides.',
+        to: '/insights/knowledge-hub',
         icon: FiBookOpen,
       },
       {
         title: 'Business News',
         description: 'Vancouver business news and insights.',
-        to: '/resources/business-news',
+        to: '/insights/business-news',
         icon: FiFileText,
       },
       {
         title: 'Community',
         description: 'Vancouver business networking community.',
-        to: '/resources/community',
+        to: '/insights/community',
         icon: FiGlobe,
       },
     ],
@@ -186,7 +189,7 @@ export const NAV_ITEMS = [
     layout: 'single',
     items: [
       {
-        title: 'Contact',
+        title: 'Contact Us',
         description: 'Contact Vantage Business Centre in Vancouver.',
         to: '/contact',
         icon: FiMail,

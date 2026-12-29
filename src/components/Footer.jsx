@@ -16,8 +16,8 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'Home', to: '/' },
       { label: 'About', to: '/about' },
-      { label: 'Knowledge Hub', to: '/resources/knowledge-hub' },
-      { label: 'Business News & Ideas', to: '/resources/business-news' },
+      { label: 'Knowledge Hub', to: '/insights/knowledge-hub' },
+      { label: 'Business News & Ideas', to: '/insights/business-news' },
       { label: 'Location', to: '/contact' },
     ],
   },
@@ -60,7 +60,7 @@ const FOOTER_COLUMNS = [
       },
       {
         label: 'Professional Services Network',
-        to: '/resources/community',
+        to: '/insights/community',
       },
     ],
   },
